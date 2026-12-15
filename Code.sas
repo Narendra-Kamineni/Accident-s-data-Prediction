@@ -529,6 +529,11 @@ PROC GLM DATA=uspoll_cent PLOTS=(RESIDUALS DIAGNOSTICS );
 	WEIGHT population;
 RUN;
 
+DATA resid2;
+  SET resid;
+  resid2=resid**2;
+RUN;
+
 PROC SGPLOT DATA=resid2;
   SCATTER X=pred Y=resid2;
   LOESS X=pred Y=resid2;
